@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME TO MY PAGE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Source Code Pro', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated starfield background */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Main title with glow effect */
+        .main-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffff00;
+            text-shadow: 
+                0 0 10px #ffff00,
+                0 0 20px #ffff00,
+                0 0 30px #ff00ff,
+                0 0 40px #ff00ff,
+                3px 3px 0px #000000;
+            animation: glow 2s ease-in-out infinite alternate, bounce 3s ease-in-out infinite;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 5px;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px #ffff00,
+                    0 0 20px #ffff00,
+                    0 0 30px #ff00ff,
+                    0 0 40px #ff00ff,
+                    3px 3px 0px #000000;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #ffff00,
+                    0 0 30px #ffff00,
+                    0 0 40px #ff00ff,
+                    0 0 50px #ff00ff,
+                    3px 3px 0px #000000;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Blinking welcome text */
+        .blink {
+            animation: blink 1s step-end infinite;
+            font-size: 2rem;
+            color: #00ffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #000000;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Marquee container */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px 0;
+            margin: 20px 0;
+            border-top: 3px solid #ffff00;
+            border-bottom: 3px solid #ffff00;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            display: inline-block;
+            color: #00ff00;
+            font-size: 1.5rem;
+            font-weight: 600;
+            animation: scroll 20s linear infinite;
+            text-shadow: 2px 2px 0px #000000;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Rotating elements */
+        .rotating-box {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 400% 400%;
+            animation: rotate 3s linear infinite, gradientMove 5s ease infinite;
+            border: 5px solid #000000;
+            margin: 20px;
+            box-shadow: 0 0 20px #ffff00;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Pulsing circles */
+        .pulse-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff00ff, #0000ff);
+            animation: pulse 2s ease-in-out infinite;
+            border: 3px solid #ffff00;
+            box-shadow: 0 0 30px #ff00ff;
+            margin: 15px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        /* Animated text list */
+        .animated-list {
+            list-style: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .animated-list li {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0px #000000;
+            animation: slideIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animated-list li:nth-child(1) { animation-delay: 0.5s; }
+        .animated-list li:nth-child(2) { animation-delay: 1s; }
+        .animated-list li:nth-child(3) { animation-delay: 1.5s; }
+        .animated-list li:nth-child(4) { animation-delay: 2s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Visitor counter style */
+        .counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            border: 2px solid #ffff00;
+            color: #00ff00;
+            font-size: 1.2rem;
+            font-weight: 700;
+            animation: flash 1s infinite;
+        }
+
+        @keyframes flash {
+            0%, 50% { border-color: #ffff00; }
+            51%, 100% { border-color: #ff00ff; }
+        }
+
+        /* Floating elements */
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Neon border effect */
+        .neon-border {
+            border: 3px solid #00ffff;
+            box-shadow: 
+                0 0 10px #00ffff,
+                inset 0 0 10px #00ffff;
+            animation: neonPulse 2s ease-in-out infinite;
+            padding: 20px;
+            margin: 20px;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 10px #00ffff,
+                    inset 0 0 10px #00ffff;
+            }
+            50% {
+                box-shadow: 
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    inset 0 0 20px #00ffff;
+            }
+        }
+
+        /* Content wrapper */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 90vw;
+        }
+
+        /* Row of animated elements */
+        .animation-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        /* Rainbow text */
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s linear infinite;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 15px 0;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Matrix-style effect */
+        .matrix-text {
+            color: #00ff00;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 0 0 10px #00ff00;
+            animation: matrixFade 2s ease-in-out infinite;
+        }
+
+        @keyframes matrixFade {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="content-wrapper">
+            <h1 class="main-title float">★ WELCOME ★</h1>
+            
+            <div class="blink">>>> CLICK HERE <<<</div>
+            
+            <div class="marquee-container">
+                <div class="marquee">
+                    ⭐ VISITORS COUNT: <span id="visitorCount">1337</span> ⭐ BEST VIEWED IN 800x600 ⭐ UNDER CONSTRUCTION ⭐ 
+                </div>
+            </div>
+            
+            <div class="neon-border">
+                <div class="rainbow-text">CHECK THIS OUT!</div>
+                <ul class="animated-list">
+                    <li>✨ ANIMATED GRAPHICS</li>
+                    <li>✨ COOL EFFECTS</li>
+                    <li>✨ RETRO VIBES</li>
+                    <li>✨ AWESOME STUFF</li>
+                </ul>
+            </div>
+            
+            <div class="animation-row">
+                <div class="rotating-box"></div>
+                <div class="pulse-circle"></div>
+                <div class="rotating-box"></div>
+            </div>
+            
+            <div class="matrix-text">ENTER THE MATRIX...</div>
+            
+            <div class="rainbow-text">THANKS FOR VISITING!</div>
+        </div>
+    </div>
+    
+    <div class="counter">
+        VISITORS: <span id="counter">00001337</span>
+    </div>
+
+    <script>
+        // Create starfield
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numStars = 50;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 4 + 2 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Animated visitor counter
+        function animateCounter() {
+            const counter = document.getElementById('counter');
+            let count = 1337;
+            setInterval(() => {
+                count += Math.floor(Math.random() * 3);
+                counter.textContent = String(count).padStart(8, '0');
+            }, 2000);
+        }
+
+        // Marquee duplication for seamless loop
+        function setupMarquee() {
+            const marquee = document.querySelector('.marquee');
+            const marqueeContainer = document.querySelector('.marquee-container');
+            const marqueeText = marquee.innerHTML;
+            marquee.innerHTML = marqueeText + ' ' + marqueeText + ' ' + marqueeText;
+        }
+
+        // Add cursor trail effect
+        function createCursorTrail() {
+            const trail = [];
+            const trailLength = 10;
+            
+            document.addEventListener('mousemove', (e) => {
+                const dot = document.createElement('div');
+                dot.style.position = 'absolute';
+                dot.style.left = e.clientX + 'px';
+                dot.style.top = e.clientY + 'px';
+                dot.style.width = '10px';
+                dot.style.height = '10px';
+                dot.style.borderRadius = '50%';
+                dot.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                dot.style.pointerEvents = 'none';
+                dot.style.zIndex = '9999';
+                dot.style.transition = 'opacity 0.5s';
+                document.body.appendChild(dot);
+                
+                trail.push(dot);
+                if (trail.length > trailLength) {
+                    const oldDot = trail.shift();
+                    oldDot.style.opacity = '0';
+                    setTimeout(() => oldDot.remove(), 500);
+                }
+                
+                setTimeout(() => {
+                    dot.style.opacity = '0';
+                    setTimeout(() => {
+                        if (dot.parentNode) {
+                            dot.remove();
+                        }
+                    }, 500);
+                }, 1000);
+            });
+        }
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            createStars();
+            animateCounter();
+            setupMarquee();
+            createCursorTrail();
+        });
+
+        // Add click effects
+        document.addEventListener('click', (e) => {
+            const burst = document.createElement('div');
+            burst.style.position = 'absolute';
+            burst.style.left = e.clientX + 'px';
+            burst.style.top = e.clientY + 'px';
+            burst.style.width = '20px';
+            burst.style.height = '20px';
+            burst.style.borderRadius = '50%';
+            burst.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            burst.style.pointerEvents = 'none';
+            burst.style.zIndex = '10000';
+            burst.style.boxShadow = `0 0 20px hsl(${Math.random() * 360}, 100%, 50%)`;
+            burst.style.animation = 'pulse 0.5s ease-out';
+            document.body.appendChild(burst);
+            
+            setTimeout(() => burst.remove(), 500);
+        });
+    </script>
+</body>
+</html>
